@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Methodology 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --bg-color: #05070a;
+            --card-bg: #0d1117;
+            --neon-blue: #00d2ff;
+            --neon-purple: #bc13fe;
+            --neon-green: #39ff14;
+            --neon-pink: #ff007f;
+            --text-main: #e6edf3;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h2 {
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 10px var(--neon-purple), 0 0 20px var(--neon-purple);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .word-bank {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+            width: 100%;
+            max-width: 800px;
+            z-index: 10;
+        }
+
+        .word-btn {
+            background: rgba(188, 19, 254, 0.05);
+            border: 1px solid var(--neon-purple);
+            color: var(--neon-purple);
+            padding: 15px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .word-btn.active {
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+            box-shadow: 0 0 15px var(--neon-green);
+            transform: scale(0.95);
+        }
+
+        .sentence-box {
+            background: var(--card-bg);
+            border: 1px solid var(--neon-blue);
+            padding: 30px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 800px;
+            margin-top: 40px;
+            line-height: 2;
+            font-size: 1.3rem;
+            position: relative;
+            overflow: hidden; /* Для линии сканирования */
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
+        }
+
+        /* Линия сканирования (появится при старте) */
+        .scan-line {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--neon-blue);
+            box-shadow: 0 0 15px var(--neon-blue);
+            z-index: 5;
+            animation: scan 2s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        .placeholder {
+            color: transparent;
+            background: rgba(255,255,255,0.05);
+            border-radius: 3px;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .placeholder.visible {
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+            background: transparent;
+        }
+
+        #start-btn {
+            margin: 40px;
+            background: transparent;
+            border: 2px solid var(--neon-pink);
+            color: var(--neon-pink);
+            padding: 20px 60px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        #start-btn:hover {
+            background: var(--neon-pink);
+            color: #000;
+            box-shadow: 0 0 40px var(--neon-pink);
+        }
+
+        /* Вспомогательный класс для тряски */
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body>
+
+    <h2><i class="fas fa-terminal"></i> Initialize Methodology</h2>
+
+    <div class="word-bank" id="bank">
+        <button class="word-btn" data-target="probl">Проблема</button>
+        <button class="word-btn" data-target="metodol">Методология</button>
+        <button class="word-btn" data-target="issled">Исследование</button>
+        <button class="word-btn" data-target="metody">Методы</button>
+        <button class="word-btn" data-target="podhod">Подходы</button>
+        <button class="word-btn" data-target="gipot">Гипотеза</button>
+        <button class="word-btn" data-target="celi">Цели</button>
+        <button class="word-btn" data-target="zadach">Задачи</button>
+        <button class="word-btn" data-target="obj">Объект</button>
+        <button class="word-btn" data-target="predm">Предмет</button>
+    </div>
+
+    <div class="sentence-box" id="mainBox">
+        <div class="scan-line" id="scanner"></div>
+        Для решения <span id="probl" class="placeholder">проблемы</span> 
+        следует использовать <span id="metodol" class="placeholder">Методологию</span>, 
+        которая включает в себя: <span id="issled" class="placeholder">исследование</span>, 
+        <span id="metody" class="placeholder">методы</span>, 
+        <span id="podhod" class="placeholder">методологические подходы</span>, 
+        построение <span id="gipot" class="placeholder">гипотезы</span>, 
+        поставленные <span id="celi" class="placeholder">цели</span> и 
+        <span id="zadach" class="placeholder">задачи</span>, 
+        а также определение <span id="obj" class="placeholder">объекта</span> и 
+        <span id="predm" class="placeholder">предмета</span>.
+    </div>
+
+    <button id="start-btn" onclick="cyberReveal()">Запустить систему</button>
+
+    <script>
+        // Клик по кнопкам
+        document.querySelectorAll('.word-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('visible');
+                this.classList.add('active');
+            });
+        });
+
+        function cyberReveal() {
+            const box = document.getElementById('mainBox');
+            const scanner = document.getElementById('scanner');
+            const startBtn = document.getElementById('start-btn');
+            
+            // 1. Эффект активации
+            scanner.style.display = 'block';
+            box.classList.add('shake');
+            startBtn.style.opacity = '0.5';
+            startBtn.disabled = true;
+
+            // 2. Последовательное открытие слов
+            const spans = document.querySelectorAll('.placeholder');
+            spans.forEach((span, i) => {
+                setTimeout(() => {
+                    span.classList.add('visible');
+                    // Активируем кнопку в банке
+                    const btn = document.querySelector(`[data-target="${span.id}"]`);
+                    if(btn) btn.classList.add('active');
+                }, i * 200);
+            });
+
+            // 3. Финальный неоновый взрыв (конфетти)
+            setTimeout(() => {
+                scanner.style.display = 'none';
+                box.classList.remove('shake');
+                
+                // Настройки неонового конфетти
+                var count = 200;
+                var defaults = { origin: { y: 0.7 } };
+
+                function fire(particleRatio, opts) {
+                    confetti({
+                        ...defaults,
+                        ...opts,
+                        particleCount: Math.floor(count * particleRatio),
+                        colors: ['#bc13fe', '#00d2ff', '#ff007f', '#39ff14']
+                    });
+                }
+
+                fire(0.25, { spread: 26, startVelocity: 55 });
+                fire(0.2, { spread: 60 });
+                fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+                fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+                fire(0.1, { spread: 120, startVelocity: 45 });
+            }, spans.length * 200 + 500);
+        }
+    </script>
+</body>
+</html>
